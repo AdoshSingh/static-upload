@@ -42,5 +42,10 @@
     "skipLibCheck": true,
     "rewriteRelativeImportExtensions": true,
     "allowImportingTsExtensions": true,
-  }
+  },
+  "exclude": [
+    "public",
+    "node_modules",
+    "dist"
+  ]
 }

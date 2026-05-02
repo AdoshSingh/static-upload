@@ -1,14 +1,21 @@
 import express from 'express';
 import type { Express, Request, Response } from 'express';
-import { GITHUB_CLIENT_SECRET, GITHUB_CLIENT_ID, PORT } from './config/env-config.ts'
+import { PORT } from './config/env-config.ts'
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const app: Express = express();
 
-app.get('/', (req: Request, res: Response) => {
-  console.log(GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET)
-  res.send('hello from the server');
-})
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename)
+
+app.use(express.static(path.join(__dirname, "..", "public", "dist")));
+
+app.get('/*any', (req: Request, res: Response) => {
+  console.log('reaching here');
+  res.sendFile(path.join(__dirname, "..", "public", "dist", "index.html"));
+});
 
 app.listen(Number(PORT), () => {
-  console.log('Server started!!')
+  console.log(`Server started on ${PORT}`);
 });
